@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6038e8" />
+    <link rel="stylesheet" href="./CSS/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <title>Kanban Board | Task Manager</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+    <div class="flex min-h-screen flex-col">
+      <header
+        class="flex h-16 shrink-0 items-center justify-between bg-linear-to-r from-violet-600 to-purple-600 px-4 text-white shadow-md"
+      >
+        <a
+          class="flex items-center gap-3 text-xl font-bold tracking-tight"
+          href="#"
+          aria-label="Kanban home"
+        >
+          <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+          <span>Kanban</span>
+        </a>
+        <button
+          id="add-task-button"
+          class="grid h-10 w-10 place-items-center rounded-lg bg-white/15 text-3xl leading-none transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70"
+          type="button"
+          aria-label="Add task"
+          title="Add task"
+        >
+          <i class="fa-solid fa-plus text-base" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <main
+        class="mx-auto grid w-full max-w-375 flex-1 grid-cols-1 gap-5 px-4 py-8 sm:px-6 lg:grid-cols-3 lg:gap-6"
+      >
+        <section
+          class="min-h-75 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:min-h-125"
+          aria-labelledby="todo-heading"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-blue-600"
+            >
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="todo-heading" class="font-semibold text-slate-800">
+                To Do
+              </h2>
+              <p class="task-count text-xs text-slate-400" data-count="todo">
+                0 tasks
+              </p>
+            </div>
+          </div>
+          <div
+            class="task-list mt-5 flex min-h-56 flex-col gap-3"
+            data-status="todo"
+            aria-label="To Do tasks"
+          ></div>
+        </section>
+
+        <section
+          class="min-h-75 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:min-h-125"
+          aria-labelledby="progress-heading"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-500"
+            >
+              <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="progress-heading" class="font-semibold text-slate-800">
+                In Progress
+              </h2>
+              <p
+                class="task-count text-xs text-slate-400"
+                data-count="progress"
+              >
+                0 tasks
+              </p>
+            </div>
+          </div>
+          <div
+            class="task-list mt-5 flex min-h-56 flex-col gap-3"
+            data-status="progress"
+            aria-label="In Progress tasks"
+          ></div>
+        </section>
+
+        <section
+          class="min-h-75 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:min-h-125"
+          aria-labelledby="completed-heading"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-500"
+            >
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="completed-heading" class="font-semibold text-slate-800">
+                Completed
+              </h2>
+              <p
+                class="task-count text-xs text-slate-400"
+                data-count="completed"
+              >
+                0 tasks
+              </p>
+            </div>
+          </div>
+          <div
+            class="task-list mt-5 flex min-h-56 flex-col gap-3"
+            data-status="completed"
+            aria-label="Completed tasks"
+          ></div>
+        </section>
+      </main>
+
+      <footer
+        class="flex h-16 shrink-0 items-center justify-center bg-slate-900 px-4 text-sm text-slate-400"
+      >
+        Made with
+        <i class="fa-solid fa-heart mx-1.5 text-rose-500" aria-label="love"></i>
+        by Route Academy
+      </footer>
+    </div>
+
+    <div
+      id="task-modal"
+      class="fixed inset-0 z-10 hidden items-center justify-center bg-slate-950/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <form
+        id="task-form"
+        class="w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-2xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-200 px-5 py-4"
+        >
+          <h2 id="modal-title" class="text-lg font-semibold">
+            Create New Task
+          </h2>
+          <button
+            id="close-modal"
+            class="grid h-8 w-8 place-items-center rounded-lg text-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            type="button"
+            aria-label="Close dialog"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="space-y-4 p-5">
+          <div>
+            <label
+              class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700"
+              for="task-title"
+            >
+              <i
+                class="fa-solid fa-heading text-slate-400"
+                aria-hidden="true"
+              ></i>
+              <span>Task Title</span>
+              <span class="text-rose-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="task-title"
+              class="h-12 w-full rounded-lg border border-slate-300 px-4 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              type="text"
+              maxlength="80"
+              placeholder="What needs to be done?"
+              required
+            />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700"
+                for="task-priority"
+              >
+                <i
+                  class="fa-solid fa-flag text-slate-400"
+                  aria-hidden="true"
+                ></i>
+                <span>Priority</span>
+              </label>
+              <select
+                id="task-priority"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              >
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700"
+                for="task-due-date"
+              >
+                <i
+                  class="fa-regular fa-calendar text-slate-400"
+                  aria-hidden="true"
+                ></i>
+                <span>Due Date</span>
+              </label>
+              <input
+                id="task-due-date"
+                class="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-slate-700 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                type="date"
+              />
+              <p
+                id="due-date-error"
+                class="mt-1 hidden text-xs text-rose-600"
+                role="alert"
+              >
+                Due date cannot be in the past
+              </p>
+            </div>
+          </div>
+          <div>
+            <label
+              class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700"
+              for="task-description"
+            >
+              <i
+                class="fa-solid fa-align-left text-slate-400"
+                aria-hidden="true"
+              ></i>
+              <span>Description</span>
+            </label>
+            <textarea
+              id="task-description"
+              class="min-h-24 w-full resize-y rounded-lg border border-slate-300 p-4 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+              maxlength="500"
+              placeholder="Add more details about this task..."
+            ></textarea>
+            <p class="mt-1 text-right text-xs text-slate-400">
+              <span id="description-count">0</span>/500
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 px-5 pb-5">
+          <button
+            id="cancel-modal"
+            class="h-11 rounded-lg bg-slate-100 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-200"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            id="submit-task-button"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-semibold text-white transition hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-300"
+            type="submit"
+          >
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="./JS/main.js" defer></script>
+  </body>
+</html>
